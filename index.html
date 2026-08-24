@@ -214,6 +214,146 @@ footer{padding:0 0 44px;text-align:center;font-family:var(--mono);font-size:10.5
 
   .fadeUp{opacity:1;transform:none}
 }
+/* ══════════════════════════════════════════════════════
+   RESPONSIVE / MOBILE LAYER
+   ══════════════════════════════════════════════════════ */
+
+/* --- overflow fixes (all screen sizes) --- */
+.case-band{margin:0;padding:0}
+.case-inner{padding:88px 30px}
+img,svg,video{max-width:100%;height:auto}
+.chip,.cred .v2,.ct .v{overflow-wrap:anywhere}
+h1,h2,h3,.quote{overflow-wrap:break-word}
+
+/* --- kill sticky hover states on touch screens --- */
+@media(hover:none){
+  .a:hover{transform:none}
+  .a:hover::after{opacity:0}
+  .st:hover{background:none}
+  .cap-c:hover{background:var(--paper)}
+  .btn:hover::after{transform:translateY(101%)}
+  .btn-line:hover{color:var(--ink);background:none}
+  .btn-fill:hover{background:var(--ink);border-color:var(--ink)}
+}
+
+/* --- mobile nav toggle --- */
+.nav-toggle{
+  display:none;width:40px;height:34px;border:1px solid var(--rule);
+  background:none;cursor:pointer;position:relative;flex:0 0 auto;
+}
+.nav-toggle span{
+  position:absolute;left:10px;right:10px;height:1.5px;background:var(--ink);
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s;
+}
+.nav-toggle span:nth-child(1){top:11px}
+.nav-toggle span:nth-child(2){top:16px}
+.nav-toggle span:nth-child(3){top:21px}
+.nav-toggle.x span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.nav-toggle.x span:nth-child(2){opacity:0}
+.nav-toggle.x span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+@media(max-width:760px){
+  .nav-in{padding:13px 20px;position:relative}
+  .nav-toggle{display:block}
+  .logo{font-size:13px;line-height:1.3}
+  .logo-sub{display:none}
+
+  .nav-links{
+    display:flex;flex-direction:column;align-items:stretch;gap:0;
+    position:absolute;top:100%;left:0;right:0;
+    background:var(--paper);border-bottom:1px solid var(--rule);
+    box-shadow:0 18px 30px -22px rgba(20,20,15,.45);
+    padding:6px 20px 18px;
+    opacity:0;visibility:hidden;transform:translateY(-10px);
+    transition:opacity .3s ease,transform .34s cubic-bezier(.2,.8,.2,1),visibility .3s;
+  }
+  .nav-links.open{opacity:1;visibility:visible;transform:none}
+  .nav-links a{
+    padding:14px 0;font-size:12px;border-bottom:1px solid var(--rule);
+    border-color:var(--rule);
+  }
+  .nav-links a:last-child{border-bottom:none}
+  .nav-cv{
+    margin-left:0;margin-top:14px;text-align:center;
+    padding:13px 14px !important;border:1px solid var(--ink) !important;
+  }
+}
+
+/* --- general tablet / phone spacing --- */
+@media(max-width:760px){
+  .wrap{padding:0 20px}
+  header{padding:46px 0 34px}
+  section{padding:56px 0}
+  .field-sec{padding:38px 0 46px}
+  .case-inner{padding:58px 20px}
+  .end{padding:64px 0 34px}
+  h1{margin-top:18px;max-width:none;line-height:1.12}
+  .kicker{margin-bottom:20px}
+  .steps{margin-top:30px}
+  .cap,.bars,.facts,.findings{margin-top:30px}
+
+  /* credentials stack cleanly */
+  .cred{margin-top:26px}
+  .cred div{
+    width:100%;padding:14px 0;margin-right:0;
+    border-right:none;border-bottom:1px solid var(--rule);
+  }
+  .cred div:last-child{border-bottom:none}
+  .cred .v2{font-size:15px}
+
+  .hero-foot{margin-top:30px}
+  .hero-foot p{font-size:16px}
+  .actions{gap:8px}
+  .btn{padding:12px 16px;font-size:11px}
+
+  /* tile field becomes a fluid grid instead of fixed 26px flex */
+  .field{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;min-height:0}
+  .a{width:auto;height:auto;aspect-ratio:1/1}
+  .field-head{margin-bottom:20px;gap:14px}
+  .filters{gap:6px}
+  .f{padding:8px 10px;font-size:10.5px;flex:1 1 auto;text-align:center}
+  .readout{margin-top:18px}
+  .ro{padding:14px 13px}
+  .ro .v{font-size:21px}
+
+  /* method steps */
+  .st{grid-template-columns:44px 1fr;gap:12px;padding:20px 0}
+  .st .t{font-size:17px}
+  .st .d{font-size:14.5px}
+
+  .quote{margin:26px 0 8px}
+  .fact{padding:18px 15px}
+  .fact .v{font-size:21px}
+  .fi{padding:20px 18px}
+  .cap-c{padding:24px 20px}
+  .chips{margin-top:22px}
+  .end p{margin:14px auto 26px}
+}
+
+/* --- bar chart stacks under 520px --- */
+@media(max-width:520px){
+  .bar-row{
+    grid-template-columns:1fr auto;
+    grid-template-areas:"nm amt" "track track";
+    gap:6px 12px;
+  }
+  .bar-row .nm{grid-area:nm}
+  .bar-row .amt{grid-area:amt}
+  .bar-track{grid-area:track;height:18px}
+  .bars{gap:18px}
+}
+
+/* --- smallest phones --- */
+@media(max-width:400px){
+  .wrap{padding:0 16px}
+  .nav-in{padding:12px 16px}
+  .case-inner{padding:52px 16px}
+  .field{grid-template-columns:repeat(6,1fr)}
+  .facts,.readout{grid-template-columns:1fr}
+  .actions .btn{flex:1 1 100%;text-align:center}
+  .end .actions .btn{flex:1 1 100%}
+}
+
 a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 </style>
 </head>
@@ -221,8 +361,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 
 <nav>
   <div class="nav-in">
-    <div class="logo">Munsif Iqbal <i>/</i> Product Research &amp; PPC</div>
-    <div class="nav-links">
+    <div class="logo">Munsif Iqbal <i>/</i> <span class="logo-sub">Product Research &amp; PPC</span></div>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
       <a href="#method">Method</a>
       <a href="#case">Case study</a>
       <a href="#cap">Capabilities</a>
@@ -430,8 +573,28 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 
-if(!RM){
+/* mobile menu */
+(function(){
+  const nt=document.getElementById('navToggle');
+  const nl=document.getElementById('navLinks');
+  if(!nt||!nl)return;
+  const close=()=>{nl.classList.remove('open');nt.classList.remove('x');nt.setAttribute('aria-expanded','false')};
+  nt.addEventListener('click',e=>{
+    e.stopPropagation();
+    const open=!nl.classList.contains('open');
+    nl.classList.toggle('open',open);
+    nt.classList.toggle('x',open);
+    nt.setAttribute('aria-expanded',String(open));
+  });
+  nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+  document.addEventListener('click',e=>{if(!nl.contains(e.target)&&!nt.contains(e.target))close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  addEventListener('resize',()=>{if(innerWidth>760)close()});
+})();
+
+if(!RM && FINE){
   /* magnetic buttons */
   document.querySelectorAll('.btn').forEach(b=>{
     b.addEventListener('pointermove',e=>{

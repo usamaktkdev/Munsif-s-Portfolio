@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Munsif Iqbal — Amazon Product Research, Validation &amp; PPC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ECEDE8;
+  --paper-2:#E2E3DC;
+  --ink:#14140F;
+  --ink-soft:#5C5C52;
+  --rule:#C9CAC1;
+  --blue:#1F3BE0;
+  --clay:#D8542F;
+  --leaf:#2E7D5B;
+  --sun:#E8A317;
+  --disp:'Archivo',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* layered paper background: soft light, blueprint grid, fine grain */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 620px at 8% -8%, rgba(31,59,224,.09), transparent 62%),
+    radial-gradient(760px 540px at 96% 4%, rgba(232,163,23,.10), transparent 58%),
+    radial-gradient(900px 700px at 50% 108%, rgba(46,125,91,.07), transparent 60%),
+    linear-gradient(180deg,#F1F2ED 0%,var(--paper) 46%,#E7E8E1 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:
+    linear-gradient(rgba(20,20,15,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(20,20,15,.045) 1px,transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+  background-size:78px 78px,78px 78px,160px 160px;
+  mix-blend-mode:multiply;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 30px}
+::selection{background:var(--blue);color:var(--paper)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:40;background:rgba(236,237,232,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.nav-in{max-width:1180px;margin:0 auto;padding:15px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-family:var(--disp);font-weight:900;font-size:16px;letter-spacing:-.03em;text-transform:uppercase}
+.logo i{font-style:normal;color:var(--blue)}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent;transition:.2s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--ink);border-color:var(--blue)}
+.nav-cv{padding:7px 14px;border:1px solid var(--ink);color:var(--ink);border-bottom:1px solid var(--ink) !important;padding-bottom:7px !important;margin-left:4px}
+.nav-cv:hover{background:var(--ink);color:var(--paper) !important;}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* hero */
+header{padding:74px 0 40px;border-bottom:1px solid var(--rule)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:30px}
+h1{font-family:var(--disp);font-weight:600;font-size:clamp(32px,5.4vw,68px);
+  line-height:1.06;letter-spacing:-.035em;max-width:17ch;margin-top:26px}
+h1 .q{color:var(--ink-soft);font-weight:400}
+h1 .k{color:var(--ink);font-weight:700}
+.rule-top{height:1px;background:var(--rule);margin:26px 0 0}
+.cred{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--rule);margin-top:38px}
+.cred div{padding:16px 26px 16px 0;margin-right:26px;border-right:1px solid var(--rule)}
+.cred div:last-child{border-right:none;margin-right:0}
+.cred .k2{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-soft)}
+.cred .v2{font-family:var(--disp);font-weight:600;font-size:16px;letter-spacing:-.01em;margin-top:4px}
+.hero-foot{display:grid;grid-template-columns:1.15fr 1fr;gap:44px;margin-top:44px;align-items:end}
+.hero-foot p{font-size:17px;color:var(--ink-soft);max-width:520px}
+.hero-foot p b{color:var(--ink);font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+@media(max-width:860px){.hero-foot{grid-template-columns:1fr;gap:26px}.actions{justify-content:flex-start}}
+.btn{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;padding:13px 20px;text-decoration:none;transition:.2s;border:1px solid var(--ink)}
+.btn-fill{background:var(--ink);color:var(--paper)}
+.btn-fill:hover{background:var(--blue);border-color:var(--blue)}
+.btn-line{color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+
+/* field */
+.field-sec{padding:52px 0 62px;border-bottom:1px solid var(--rule)}
+.field-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;align-items:flex-end;margin-bottom:26px}
+.field-head .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.field-head h2{font-family:var(--disp);font-weight:800;font-size:clamp(22px,3.2vw,34px);letter-spacing:-.03em;margin-top:6px;max-width:640px;line-height:1.08}
+.filters{display:flex;flex-wrap:wrap;gap:7px}
+.f{font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:8px 13px;border:1px solid var(--rule);background:none;color:var(--ink-soft);cursor:pointer;transition:.2s}
+.f:hover{border-color:var(--ink);color:var(--ink)}
+.f.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.field{display:flex;flex-wrap:wrap;gap:8px;min-height:120px}
+.a{width:26px;height:26px;border-radius:3px;background:var(--paper-2);border:1px solid var(--rule);transition:background .45s,border-color .45s,transform .45s cubic-bezier(.2,.8,.2,1);cursor:default}
+.a.hit{transform:translateY(-3px)}
+.readout{margin-top:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.ro{background:var(--paper);padding:18px 18px}
+.ro .k{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft)}
+.ro .v{font-family:var(--disp);font-weight:800;font-size:26px;letter-spacing:-.03em;margin-top:5px}
+@media(max-width:760px){.readout{grid-template-columns:repeat(2,1fr)}}
+
+/* sections */
+section{padding:88px 0;border-bottom:1px solid var(--rule)}
+.sec-lbl{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+h3.big{font-family:var(--disp);font-weight:900;font-size:clamp(30px,5.4vw,56px);line-height:.96;letter-spacing:-.04em;text-transform:uppercase;margin-bottom:16px}
+.sub{color:var(--ink-soft);max-width:560px;font-size:16px}
+
+/* method list */
+.steps{margin-top:48px;border-top:1px solid var(--rule)}
+.st{display:grid;grid-template-columns:76px 250px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--rule);transition:.3s}
+.st:hover{background:var(--paper-2)}
+.st .n{font-family:var(--mono);font-size:11.5px;color:var(--blue);letter-spacing:.1em}
+.st .t{font-family:var(--disp);font-weight:600;font-size:19px;letter-spacing:-.02em}
+.st .d{color:var(--ink-soft);font-size:15px}
+@media(max-width:860px){.st{grid-template-columns:52px 1fr}.st .d{grid-column:2}}
+
+/* case */
+.case-band{background:var(--ink);color:var(--paper);margin:0 -30px;padding:0 30px}
+.case-inner{max-width:1180px;margin:0 auto;padding:88px 0}
+.case-band .sec-lbl{color:var(--sun)}
+.case-band .sub{color:#A5A69C}
+.quote{font-family:var(--disp);font-weight:800;font-size:clamp(26px,4.6vw,46px);line-height:1.04;letter-spacing:-.035em;max-width:940px;margin:36px 0 10px}
+.quote em{font-style:normal;color:var(--sun)}
+.bars{margin-top:46px;display:grid;gap:14px}
+.bar-row{display:grid;grid-template-columns:150px 1fr 110px;gap:16px;align-items:center}
+.bar-row .nm{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:#A5A69C}
+.bar-track{height:26px;background:rgba(255,255,255,.07)}
+.bar-fill{height:100%;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar-row .amt{font-family:var(--mono);font-size:12px;text-align:right}
+.facts{margin-top:52px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.14)}
+.fact{background:var(--ink);padding:22px 20px}
+.fact .k{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#8E8F86}
+.fact .v{font-family:var(--disp);font-weight:800;font-size:25px;letter-spacing:-.03em;margin-top:6px}
+.fact .s{font-size:12.5px;color:#A5A69C;margin-top:3px}
+@media(max-width:860px){.facts{grid-template-columns:repeat(2,1fr)}.bar-row{grid-template-columns:110px 1fr 82px}}
+.findings{margin-top:46px;display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,.14)}
+.fi{background:var(--ink);padding:26px 24px}
+.fi h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sun);margin-bottom:10px}
+.fi p{font-size:15px;color:#C4C5BB}
+@media(max-width:760px){.findings{grid-template-columns:1fr}}
+
+/* capability */
+.cap{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:46px}
+.cap-c{background:var(--paper);padding:30px 26px;transition:background .3s}
+.cap-c:hover{background:var(--paper-2)}
+.cap-c h4{font-family:var(--disp);font-weight:800;font-size:17px;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:16px}
+.cap-c ul{list-style:none}
+.cap-c li{font-size:14.5px;color:var(--ink-soft);padding:7px 0;border-bottom:1px dotted var(--rule)}
+.cap-c li:last-child{border:none}
+@media(max-width:860px){.cap{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chip{font-family:var(--mono);font-size:11px;padding:8px 13px;border:1px solid var(--rule);color:var(--ink-soft)}
+
+/* contact */
+.end{padding:96px 0 40px;text-align:center}
+.end h3{font-family:var(--disp);font-weight:900;font-size:clamp(34px,7vw,84px);line-height:.92;letter-spacing:-.045em;text-transform:uppercase}
+.end p{color:var(--ink-soft);margin:18px auto 34px;max-width:460px}
+.end .actions{justify-content:center}
+footer{padding:0 0 44px;text-align:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* hero line reveal */
+.ln{display:block;overflow:hidden}
+.ln>span{display:block;transform:translateY(105%);animation:lnUp 1.05s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes lnUp{to{transform:translateY(0)}}
+.fadeUp{opacity:0;transform:translateY(14px);animation:fu .9s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes fu{to{opacity:1;transform:none}}
+
+/* button shine */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{
+  content:"";position:absolute;inset:0;z-index:-1;transform:translateY(101%);
+  transition:transform .38s cubic-bezier(.2,.8,.2,1);
+}
+.btn-fill::after{background:var(--blue)}
+.btn-line::after{background:var(--ink)}
+.btn:hover::after{transform:translateY(0)}
+.btn-line:hover{color:var(--paper);border-color:var(--ink)}
+.btn-fill:hover{border-color:var(--blue)}
+
+/* tile field polish */
+.a{position:relative}
+.a::after{content:"";position:absolute;inset:-4px;border:1px solid currentColor;opacity:0;border-radius:5px;transition:opacity .3s,transform .3s}
+.a:hover{transform:translateY(-4px) scale(1.08);z-index:2}
+.a:hover::after{opacity:.35;transform:scale(1)}
+.a.pulse{animation:pl .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes pl{0%{transform:translateY(0) scale(1)}45%{transform:translateY(-7px) scale(1.14)}100%{transform:none}}
+
+/* bar sheen */
+.bar-fill{position:relative;overflow:hidden}
+.bar-fill::after{
+  content:"";position:absolute;top:0;bottom:0;width:38%;left:-40%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);
+  animation:sheen 3.4s ease-in-out infinite;
+}
+@keyframes sheen{0%{left:-40%}55%,100%{left:120%}}
+
+/* readout number flip */
+.ro .v{display:inline-block;animation:flip .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes flip{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+
+/* step hover marker */
+.st{position:relative}
+.st::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--blue);transform:scaleY(0);transform-origin:top;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.st:hover::before{transform:scaleY(1)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1),filter .85s ease}
+.rv.in{opacity:1;transform:none;filter:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none;filter:none}
+  .ln>span{transform:none}
+
+  .fadeUp{opacity:1;transform:none}
+}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="logo">Munsif Iqbal <i>/</i> Product Research &amp; PPC</div>
+    <div class="nav-links">
+      <a href="#method">Method</a>
+      <a href="#case">Case study</a>
+      <a href="#cap">Capabilities</a>
+      <a href="#contact">Contact</a>
+      <a href="CV.pdf" download="Munsif_Iqbal_CV.pdf" class="btn nav-cv">CV &darr;</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+<header>
+  <div class="kicker fadeUp" style="animation-delay:.05s">Amazon private label · product research, validation &amp; PPC</div>
+  <div class="rule-top"></div>
+  <h1 class="fadeUp" style="animation-delay:.16s"><span class="q">Most sellers look at a category.</span> My job is to show you <span class="k">where inside it the money actually sits</span> — before you buy inventory.</h1>
+  <div class="cred fadeUp" style="animation-delay:.34s">
+    <div><div class="k2">Discipline</div><div class="v2">Product research &amp; validation</div></div>
+    <div><div class="k2">Marketplaces</div><div class="v2">USA · UK · UAE · KSA · Australia</div></div>
+    <div><div class="k2">Scope</div><div class="v2">Research → validation → PPC</div></div>
+  </div>
+  <div class="hero-foot fadeUp" style="animation-delay:.62s">
+    <p>A category is never one market. It's four or five stacked on top of each other, and demand almost never sits where the listings do. I pull every live ASIN, split the category by price tier and product type, and return a segment-level read with <b>a documented go or no-go call</b>.</p>
+    <div class="actions">
+      <a class="btn btn-fill" href="#case">Read the teardown</a>
+      <a class="btn btn-line" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<div class="field-sec">
+  <div class="field-head">
+    <div>
+      <div class="lbl">Live example — amazon.ae · ankle &amp; wrist weights</div>
+      <h2>48 listings. Tap a split and watch the market rearrange.</h2>
+    </div>
+    <div class="filters">
+      <button class="f on" data-mode="none">All ASINs</button>
+      <button class="f" data-mode="type">By product type</button>
+      <button class="f" data-mode="price">By price tier</button>
+    </div>
+  </div>
+  <div class="field" id="field"></div>
+  <div class="readout" id="readout"></div>
+</div>
+
+<section id="method">
+  <div class="rv">
+    <div class="sec-lbl">Method</div>
+    <h3 class="big">Five filters,<br>in this order</h3>
+    <p class="sub">Each step is designed to kill a bad product earlier and cheaper than the one before it. The order is the point — it follows the way money leaves your pocket.</p>
+  </div>
+  <div class="steps rv">
+    <div class="st"><div class="n">01</div><div class="t">Pull the whole board</div><div class="d">Every live listing: price, BSR, units, revenue, fees, seller, fulfilment, review velocity, listing age. Not the first page — all of it.</div></div>
+    <div class="st"><div class="n">02</div><div class="t">Split it</div><div class="d">Price tier and product type, scored separately. This is where the crowded category turns into one soft segment and three you should stay out of.</div></div>
+    <div class="st"><div class="n">03</div><div class="t">Read the incumbents</div><div class="d">Who owns the segment, how deep the review moat runs, what their images and copy fail to answer. Their weak spot becomes the launch angle.</div></div>
+    <div class="st"><div class="n">04</div><div class="t">Run the money</div><div class="d">Landed cost, referral and FBA fees, ad allowance, margin at a realistic street price. If it can't carry PPC, it isn't a product.</div></div>
+    <div class="st"><div class="n">05</div><div class="t">Hand it off launch-ready</div><div class="d">Keyword map, indexed copy, backend bytes, PPC sequence. Research that stops at a spreadsheet is half a job.</div></div>
+  </div>
+</section>
+</div>
+
+<div class="case-band" id="case">
+<div class="case-inner">
+  <div class="wrap" style="padding:0">
+    <div class="rv">
+      <div class="sec-lbl">Case study — Amazon.ae</div>
+      <div class="quote">The category earns <em>AED 178,000</em> a month. Nearly half of it sits inside one segment that holds a third of the listings.</div>
+      <p class="sub">Ankle &amp; wrist weights. Forty-eight listings, four price tiers, four product types, 2,267 units a month. Crowded on the surface — until you split it.</p>
+    </div>
+
+    <div class="bars rv" id="bars">
+      <div class="bar-row"><div class="nm">Silicone</div><div class="bar-track"><div class="bar-fill" data-w="100" style="background:var(--sun)"></div></div><div class="amt">1,109 units</div></div>
+      <div class="bar-row"><div class="nm">Traditional</div><div class="bar-track"><div class="bar-fill" data-w="74" style="background:#6E7BE8"></div></div><div class="amt">823 units</div></div>
+      <div class="bar-row"><div class="nm">Standard strap</div><div class="bar-track"><div class="bar-fill" data-w="21" style="background:#4FBF92"></div></div><div class="amt">230 units</div></div>
+      <div class="bar-row"><div class="nm">Pilates style</div><div class="bar-track"><div class="bar-fill" data-w="9" style="background:#E0785A"></div></div><div class="amt">105 units</div></div>
+    </div>
+
+    <div class="facts rv">
+      <div class="fact"><div class="k">Niche revenue</div><div class="v">AED 178K</div><div class="s">2,267 units / month</div></div>
+      <div class="fact"><div class="k">Entry price</div><div class="v">65–75</div><div class="s">Premium tier · 4.49★ avg</div></div>
+      <div class="fact"><div class="k">Keywords mapped</div><div class="v">233</div><div class="s">8 title · 87 bullet · 138 backend</div></div>
+      <div class="fact"><div class="k">Arabic terms</div><div class="v">15</div><div class="s">Validated for UAE indexing</div></div>
+    </div>
+
+    <div class="findings rv">
+      <div class="fi"><h4>The gap</h4><p>Budget tier moves 94 units a month. Premium moves 1,369 at more than double the price. In this category, competing on price loses money twice.</p></div>
+      <div class="fi"><h4>The angle</h4><p>Silicone build, adjustable 14–36 cm, sold as a 900g pair — the exact spec cluster the AED 100+ sellers charge a premium for, delivered at AED 70.</p></div>
+      <div class="fi"><h4>The edge</h4><p>Arabic backend keywords. Half the UAE searches that way and almost nobody in this category indexes for it. Free ranking most sellers leave on the table.</p></div>
+      <div class="fi"><h4>The output</h4><p>Title, item highlights, five bullets, description, English and Arabic backend bytes — written to Amazon's current listing rules and compliance-checked before upload.</p></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="wrap">
+<section id="cap">
+  <div class="rv">
+    <div class="sec-lbl">Capabilities</div>
+    <h3 class="big">Research<br>through launch</h3>
+    <p class="sub">The parts that decide whether a private label product survives its first ninety days.</p>
+  </div>
+  <div class="cap rv">
+    <div class="cap-c">
+      <h4>Research &amp; validation</h4>
+      <ul>
+        <li>Category and micro-niche segmentation</li>
+        <li>Criteria-based product filtering</li>
+        <li>BSR, pricing and demand trend reads</li>
+        <li>Profitability and ROI modelling</li>
+        <li>Go / no-go before capital moves</li>
+      </ul>
+    </div>
+    <div class="cap-c">
+      <h4>Listing &amp; keywords</h4>
+      <ul>
+        <li>Keyword research and intent mapping</li>
+        <li>Title, highlights, bullets, description</li>
+        <li>Backend search terms, byte-optimised</li>
+        <li>Arabic keyword indexing for UAE</li>
+        <li>Compliance and suppression checks</li>
+      </ul>
+    </div>
+    <div class="cap-c">
+      <h4>PPC &amp; launch</h4>
+      <ul>
+        <li>Sponsored Products, Brands, Display</li>
+        <li>Auto → harvest → exact build-out</li>
+        <li>Bid, placement, negative management</li>
+        <li>ACOS control and scaling</li>
+        <li>Review velocity and rank strategy</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chips rv">
+    <span class="chip">Helium 10</span><span class="chip">Seller Central</span><span class="chip">Amazon Ads</span><span class="chip">Excel</span><span class="chip">Amazon.com · .co.uk · .ae · .sa · .com.au</span><span class="chip">English · Urdu · Pashto</span>
+  </div>
+</section>
+
+<div class="end" id="contact">
+  <div class="rv">
+    <h3>Send me<br>a category</h3>
+    <p>I'll come back with where the money sits inside it — and an honest answer on whether you should enter at all.</p>
+    <div class="actions">
+      <a class="btn btn-fill" href="mailto:iqbal83762@gmail.com">iqbal83762@gmail.com</a>
+      <a class="btn btn-line" href="https://wa.me/923190938012" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-line" href="tel:+923190938012">+92 319 0938012</a>
+    </div>
+  </div>
+</div>
+<footer>Munsif Iqbal — Amazon product research, validation &amp; PPC</footer>
+</div>
+
+<script>
+/* ---- real segment data ---- */
+const TYPE=[
+  {n:'Silicone',c:16,u:1109,col:'#E8A317'},
+  {n:'Traditional',c:12,u:823,col:'#6E7BE8'},
+  {n:'Standard strap',c:15,u:230,col:'#4FBF92'},
+  {n:'Pilates style',c:5,u:105,col:'#E0785A'}
+];
+const PRICE=[
+  {n:'Ultra premium',c:5,u:287,col:'#1F3BE0'},
+  {n:'Premium',c:22,u:1369,col:'#E8A317'},
+  {n:'Mid-range',c:15,u:517,col:'#4FBF92'},
+  {n:'Budget',c:6,u:94,col:'#D8542F'}
+];
+const READ={
+  none:[['Listings','48'],['Units / month','2,267'],['Revenue','AED 178K'],['Avg price','AED 62']],
+  type:[['Segments','4'],['Top type','Silicone'],['Its share of units','49%'],['On listings','33%']],
+  price:[['Tiers','4'],['Top tier','Premium'],['Its units','1,369'],['Budget units','94']]
+};
+
+const field=document.getElementById('field');
+for(let i=0;i<48;i++){const d=document.createElement('div');d.className='a';field.appendChild(d)}
+const cells=[...field.children];
+
+function paint(mode){
+  const groups = mode==='type'?TYPE : mode==='price'?PRICE : null;
+  cells.forEach((c,i)=>{
+    setTimeout(()=>{
+      if(!groups){c.style.background='';c.style.borderColor='';c.classList.remove('hit');return}
+      let n=0,col='';
+      for(const g of groups){ if(i<n+g.c){col=g.col;break} n+=g.c }
+      c.style.background=col;c.style.borderColor=col;
+      c.classList.add('pulse');
+      setTimeout(()=>c.classList.remove('pulse'),560);
+    }, i*11);
+  });
+  const ro=document.getElementById('readout');
+  ro.innerHTML=READ[mode].map(([k,v])=>`<div class="ro"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+}
+document.querySelectorAll('.f').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.f').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');paint(b.dataset.mode);
+}));
+paint('none');
+setTimeout(()=>{ if(!matchMedia('(prefers-reduced-motion: reduce)').matches) paint('type'),
+  document.querySelectorAll('.f').forEach(x=>x.classList.toggle('on',x.dataset.mode==='type')); },1400);
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');
+    if(e.target.id==='bars')e.target.querySelectorAll('.bar-fill').forEach((f,i)=>setTimeout(()=>f.style.width=f.dataset.w+'%',i*130));
+    io.unobserve(e.target)}
+}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if(!RM){
+  /* magnetic buttons */
+  document.querySelectorAll('.btn').forEach(b=>{
+    b.addEventListener('pointermove',e=>{
+      const r=b.getBoundingClientRect();
+      b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.14}px,${(e.clientY-r.top-r.height/2)*.22}px)`;
+    });
+    b.addEventListener('pointerleave',()=>b.style.transform='');
+  });
+  /* headline drifts slightly on scroll */
+
+}
+</script>
+</body>
+</html>
